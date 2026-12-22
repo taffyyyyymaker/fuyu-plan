@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>冬休み合格プラン</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#0d131a; --surface:#151f2b; --raise:#1d2a3a; --line:#2d3d52;
+  --fg:#edf2f7; --muted:#95a7ba; --accent:#2fd6c6; --accent2:#3ddc91; --on-accent:#04211e;
+  --trip:#f5b545; --show:#b79cff; --juku:#5cc8ff; --warn:#ff8f7a; --study:#38bdf8; --free:#64748b;
+  --num:"Barlow Semi Condensed","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-app-theme="light"]{
+  --bg:#eef2f5; --surface:#ffffff; --raise:#f3f6f9; --line:#d5dee6;
+  --fg:#16212c; --muted:#56687a; --accent:#08776f; --accent2:#0c7a4b; --on-accent:#ffffff;
+  --trip:#9a5b00; --show:#6a3fd1; --juku:#0a6a9e; --warn:#b5331b; --study:#0284c7; --free:#64748b;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+h2{font-size:1.15rem;margin:0;font-weight:900;text-wrap:balance}
+h3{font-size:.95rem;margin:0;font-weight:700}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{padding-block:8px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:6px;align-items:stretch}
+.count{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px 9px;line-height:1.25;min-width:0}
+.count span{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count b{font-family:var(--num);font-size:1.45rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.count small{font-size:.68rem;color:var(--muted);margin-left:2px}
+#theme{width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:1.1rem}
+.total{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.72rem;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--raise);overflow:hidden;min-width:40px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.total b{font-family:var(--num);font-size:1.05rem;color:var(--fg);min-width:3ch;text-align:right}
+#sync{white-space:nowrap}
+main.wrap{padding-block:14px calc(92px + env(safe-area-inset-bottom,0px))}
+.view{display:none}
+.view.on{display:block;animation:in .24s ease}
+@keyframes in{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:720px;margin:0 auto}
+nav button{background:none;border:0;min-height:54px;border-radius:12px;color:var(--muted);font-size:.64rem;font-weight:700;display:grid;place-items:center;gap:1px;padding:4px 0;transition:background .2s,color .2s;white-space:nowrap}
+nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--accent);background:var(--raise)}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.panel>h2,.panel>h3{margin-bottom:8px}
+.note{font-size:.8rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.day{position:relative;overflow:hidden;min-height:68px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day .fill{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--accent2);transition:width .5s}
+.day b{font-family:var(--num);font-size:1.15rem;line-height:1}
+.day em{font-style:normal;font-size:.66rem;color:var(--muted);line-height:1.2}
+.day[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--raise)}
+.day.today em::after{content:"・今日";color:var(--accent);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.tag{font-size:.64rem;font-weight:700;border-radius:6px;padding:0 6px;border:1px solid currentColor;line-height:1.6;white-space:nowrap}
+.tag.juku{color:var(--juku)} .tag.trip{color:var(--trip)} .tag.show{color:var(--show)} .tag.due{color:var(--accent2)}
+.dayhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.sleep{font-size:.8rem;background:var(--raise);border-radius:10px;padding:7px 10px;margin-bottom:8px}
+.slot{margin-top:12px}
+.slot>h3{color:var(--muted);font-size:.78rem;margin-bottom:4px}
+.list{display:flex;flex-direction:column;gap:6px}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:50px;text-align:left;background:var(--raise);border:1px solid transparent;border-radius:12px;padding:8px 10px;transition:transform .12s,background .25s}
+.chk:active{transform:scale(.98)}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.box svg{width:18px;height:18px;fill:none;stroke:var(--on-accent);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s}
+.chk[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);animation:pop .35s}
+.chk[aria-pressed="true"] .box svg{stroke-dashoffset:0}
+.chk[aria-pressed="true"] .txt{color:var(--muted);text-decoration:line-through}
+@keyframes pop{45%{transform:scale(1.25)}}
+.txt{line-height:1.45;overflow-wrap:anywhere}
+.side{font-size:.7rem;color:var(--muted);text-align:right;white-space:nowrap;font-weight:700}
+.event{border-radius:12px;padding:10px 12px;border:1px dashed currentColor;font-size:.86rem;font-weight:500}
+.event.juku{color:var(--juku)} .event.trip{color:var(--trip)} .event.show{color:var(--show)} .event.due{color:var(--accent2)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{min-height:48px;border:0;background:none;border-radius:10px;font-weight:700;font-size:.84rem;color:var(--muted);line-height:1.3}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.meter{display:flex;gap:8px;align-items:center;margin:-2px 0 10px;font-size:.75rem;color:var(--muted)}
+.done-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.done-chips span{font-size:.72rem;background:var(--raise);border-radius:8px;padding:3px 9px;color:var(--muted)}
+.showcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.times{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline}
+.times dt{font-size:.72rem;color:var(--muted)}
+.times dd{margin:0;font-family:var(--num);font-size:1rem;font-variant-numeric:tabular-nums}
+.times dd.tw{font-size:1.35rem;font-weight:700;color:var(--show)}
+.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--raise);border-radius:12px;padding:4px}
+.mode button{min-height:44px;border:0;border-radius:9px;background:none;font-size:.8rem;font-weight:700;color:var(--muted)}
+.mode button[aria-pressed="true"]{background:var(--show);color:var(--bg)}
+.advice{font-size:.8rem;border-radius:10px;padding:6px 10px;background:var(--raise)}
+.advice.bad{color:var(--warn);font-weight:700}
+textarea,input[type="text"],input[type="number"]{width:100%;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+textarea{min-height:48px;resize:vertical}
+.alert{border:1.5px solid var(--warn);border-radius:16px;padding:14px;background:var(--surface)}
+.alert h2{color:var(--warn);margin-bottom:6px}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;gap:8px}
+summary::after{content:"＋";margin-left:auto;color:var(--accent)}
+details[open] summary::after{content:"－"}
+details>div{padding-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.routine{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;font-size:.88rem}
+.routine b{font-family:var(--num);color:var(--accent);font-size:1rem}
+
+.tl-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--muted);margin-bottom:8px}
+.tl-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.tl-row{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.tl-item{display:grid;grid-template-columns:5.8em 8px minmax(0,1fr);gap:8px;align-items:center;font-size:.84rem;background:var(--raise);border-radius:10px;padding:7px 10px}
+.tl-time{font-family:var(--num);font-weight:700;color:var(--fg);font-size:.9rem;white-space:nowrap}
+.tl-dot{width:8px;height:8px;border-radius:99px}
+.tl-dot.study{background:var(--study)}
+.tl-dot.juku{background:var(--juku)}
+.tl-dot.show{background:var(--show)}
+.tl-dot.free{background:var(--free)}
+.tl-dot.trip{background:var(--trip)}
+
+.plan-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pstat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.pstat span{display:block;font-size:.68rem;color:var(--muted)}
+.pstat b{font-family:var(--num);font-size:1.4rem;color:var(--accent)}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pcard-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pfield{background:var(--raise);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pfield label{display:block;font-size:.68rem;color:var(--accent);font-weight:900;margin-bottom:0}
+.pfield .p-empty{font-size:.75rem;color:var(--muted)}
+.p-unit,.p-task{display:flex;align-items:flex-start;gap:6px;width:100%;text-align:left;background:none;border:0;padding:2px 0;font-size:.76rem;line-height:1.35;color:var(--fg)}
+.pbox{flex-shrink:0;width:16px;height:16px;margin-top:1px;border-radius:4px;border:1.5px solid var(--muted);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.pbox svg{width:12px;height:12px;fill:none;stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .25s}
+.p-task[aria-pressed="true"] .pbox{background:var(--accent);border-color:var(--accent)}
+.p-task[aria-pressed="true"] .pbox svg{stroke-dashoffset:0}
+.p-task[aria-pressed="true"] span:last-child{color:var(--muted);text-decoration:line-through}
+.p-unit[aria-pressed="true"] .pbox{background:var(--accent2);border-color:var(--accent2)}
+.p-unit[aria-pressed="true"] .pbox svg{stroke-dashoffset:0}
+.p-unit[aria-pressed="true"] span:last-child{color:var(--muted);text-decoration:line-through}
+.pfoot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.hrs-wrap{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.hrs-wrap input{width:68px;text-align:center;padding:6px 8px;font-family:var(--num);font-weight:700;color:var(--fg)}
+.grade-btns{display:flex;gap:4px}
+.grade-btns button{min-width:40px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--raise);font-family:var(--num);font-weight:700;font-size:.95rem;color:var(--muted)}
+.grade-btns button[aria-pressed="true"].g-A{background:var(--accent2);color:var(--on-accent);border-color:var(--accent2)}
+.grade-btns button[aria-pressed="true"].g-B{background:var(--study);color:var(--on-accent);border-color:var(--study)}
+.grade-btns button[aria-pressed="true"].g-C{background:var(--trip);color:var(--on-accent);border-color:var(--trip)}
+
+@media (min-width:760px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start;grid-template-areas:"cal detail" "after detail";grid-template-rows:auto 1fr}
+  .cols .cal{grid-area:cal} .cols .detail{grid-area:detail} .cols .after{grid-area:after}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:759px){.cols{display:flex;flex-direction:column;gap:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="counts">
+    <div class="count"><span>1/4 登校・提出</span><b data-cd="2027-01-04">–</b><small>日</small></div>
+    <div class="count"><span>1/11 期末テスト</span><b data-cd="2027-01-11">–</b><small>日</small></div>
+    <div class="count"><span>1/13 技術発表</span><b data-cd="2027-01-13">–</b><small>日</small></div>
+    <button id="theme" type="button" aria-label="ライトとダークを切り替える">☀</button>
+  </div>
+  <div class="total"><span>達成</span><div class="bar"><i id="totalbar"></i></div><b id="totalpct">0%</b><button type="button" id="sync" style="background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.7rem;color:var(--accent)">読み込み中</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="view" id="v-day">
+    <div class="cols">
+      <div class="cal stack">
+        <div class="days" id="days"></div>
+        <p class="note">日付をタップすると、その日の予定とタイムスケジュールが出ます。下の緑の線はその日の進み具合です。</p>
+      </div>
+      <div class="detail panel" id="detail"></div>
+      <div class="after panel"><h2>年明けの仕上げ 1/4〜1/13</h2><div class="list" id="after"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-tasks">
+    <div class="seg" id="seg"></div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="view" id="v-plan">
+    <div class="stack">
+      <p class="note">12/28(月)〜1/10(日)の14日間を、5教科「1日1単元」で自動割り振りしています。その日の課題があればそれも併記し、チェックは「日程」「課題」タブと連動します。</p>
+      <div class="plan-summary">
+        <div class="pstat"><span>合計時間</span><b id="p-total-hrs">0</b></div>
+        <div class="pstat"><span>評価 A</span><b id="p-cnt-A">0</b></div>
+        <div class="pstat"><span>評価 B</span><b id="p-cnt-B">0</b></div>
+        <div class="pstat"><span>評価 C</span><b id="p-cnt-C">0</b></div>
+      </div>
+      <div class="cards" id="plan-list"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-owarai">
+    <div class="stack">
+      <p class="note">大きい数字が台湾時間（日本時間の1時間前）です。「要確認」はまとめサイトなどの情報なので、当日の番組表で確かめてください。</p>
+      <div class="cards" id="shows"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-strategy">
+    <div class="stack">
+      <div class="alert">
+        <h2>最優先：修猷館の推薦の条件</h2>
+        <p>令和8年度の要項では、下の<b>どちらか</b>を満たすことが必要です。</p>
+        <ul style="margin-top:6px">
+          <li>運動で<b>県大会出場相当以上</b>の実績があり、入学後も体育系の部活を続ける</li>
+          <li>生徒会・文化・地域・ボランティアなどの<b>顕著な実績</b>がある</li>
+        </ul>
+        <p style="margin-top:8px">ほかに、校長の推薦、第6学区に住んでいる（住む予定）こと、合格したら入学することが条件です。募集は33人程度、検査は作文と面接でした。内定しなくても一般入試に出願できます。</p>
+      </div>
+      <div class="panel">
+        <h2>期末テスト（1/11）試験範囲のポイント</h2>
+        <ul style="font-size:.86rem">
+          <li><b>国語</b>：『おくのほそ道』『温かいスープ』、漢字P.140・148〈基〉、3年間の文法問題、実力問題（現代文）</li>
+          <li><b>数学</b>：5〜7章（図形・円・三平方）、問題ノートP.98〜139（丸付け・直し必須／テスト終了後に回収）、単元テスト12〜15</li>
+          <li><b>理科</b>：教科書P.244〜303、単元テストNo.19〜20、新研究ノートP.80〜96（数値替え計算対策）</li>
+          <li><b>英語</b>：教科書〜P.91、ワーク〜P.99（テスト当日の下校までに提出）、3年間のまとめ総合問題</li>
+          <li><b>社会</b>：公民 自主学習P.36〜55・60〜65・78〜95（D以外）、新研究付属ノートP.66〜71・76〜96（※追加分は年明けの授業後に実施）</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>入試の日程（2027年）</h2>
+        <div class="routine">
+          <b>1/20〜28</b><span>県立推薦の出願（28日は正午まで）</span>
+          <b>2/2・3</b><span>県立推薦の作文・面接など</span>
+          <b>2/8 15時</b><span>大濠 前期のネット申込の期限</span>
+          <b>2/12</b><span>大濠 前期（国数社理英、各50分100点）</span>
+          <b>3/9</b><span>県立一般の学力検査</span>
+          <b>3/18</b><span>県立の合格発表</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>高雄から勝つための5つ</h2>
+        <ol>
+          <li><b>塾の過去問は当日の夜に解き直す。</b>4回の塾を「解いて終わり」にしない。</li>
+          <li><b>1/4提出分は12/30までに終える。</b>年末年始を過去問と1/11の準備に使える。</li>
+          <li><b>旅行と特番は予定どおり楽しむ。</b>罪悪感で睡眠を削らない。</li>
+          <li><b>推薦の書類と作文は年内に動く。</b>海外からは郵送や確認に時間がかかる。</li>
+          <li><b>台湾で暮らした経験を言葉にしておく。</b>作文・面接で自分だけの材料になる。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-rules">
+    <div class="stack">
+      <div class="panel">
+        <h2>ふだんの1日（22時就寝・6時起床）</h2>
+        <div class="routine">
+          <b>6:00</b><span>起きて朝日を浴びる、朝ごはん</span>
+          <b>7:00</b><span>午前の勉強（数学など頭を使うもの。50分やって10分休み）</span>
+          <b>13:00</b><span>午後の勉強、塾の日は14:00〜17:00</span>
+          <b>19:00</b><span>夜の勉強（解き直し・暗記）</span>
+          <b>21:00</b><span>筋トレ、デイリーノート、お風呂</span>
+          <b>22:00</b><span>就寝</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>夜更かしした次の日</h2>
+        <ul>
+          <li>寝た時刻から<b>8時間</b>は寝る。最低でも7時間は守る</li>
+          <li>起きたらすぐカーテンを開けて光を浴びる</li>
+          <li>昼寝は20分まで、15時より前に</li>
+          <li>最初は丸付けや暗記から始めて、難しい数学は後にする</li>
+          <li>夜更かしは2日続けない。1/3は必ず22時に寝る</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>予定がずれた時</h2>
+        <ol>
+          <li>1/4提出の課題を先にやる</li>
+          <li>次に塾の解き直し、その次に英語と公民のワーク</li>
+          <li>持ち越しは翌日の午前に<b>1つだけ</b>足す</li>
+          <li>あふれた分は1/2と1/3へ。問題ノートは「できるところまで」なので調整に使う</li>
+          <li>睡眠は削らない</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav><div id="tabs"></div></nav>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const WD="日月火水木金土";
+const iso=k=>(k>="1200"?"2026":"2027")+"-"+k.slice(0,2)+"-"+k.slice(2);
+const md=k=>Number(k.slice(0,2))+"/"+Number(k.slice(2));
+const wd=k=>WD[new Date(iso(k)+"T12:00:00Z").getUTCDay()];
+const MAIN=["1223","1224","1225","1226","1227","1228","1229","1230","1231","0101","0102","0103"];
+const AFTER=["0104","0105","0106","0107","0108","0109","0110","0111","0112","0113"];
+const PLAN_DAYS=["1228","1229","1230","1231","0101","0102","0103","0104","0105","0106","0107","0108","0109","0110"];
+const ALL=[...MAIN,...AFTER];
+
+/* [id, group, subject, label, date, slot] */
+const T=[
+["p1","c","進路","推薦の実績条件に当てはまるか、保護者・先生と確認","1223","am"],
+["m86","a","数学","総まとめ 20","1223","am"],
+["e84","b","英語","ワーク P.84〜86＋丸付け","1223","am"],
+["s80","a","理科","研究ノート P.80〜81","1223","ev"],
+["k23","c","過去問","塾で間違えた問題を解き直す","1223","ev"],
+["m90","a","数学","総まとめ 21","1226","am"],
+["s92","a","理科","研究ノート P.92〜94","1226","am"],
+["ko1","c","過去問","福岡県公立 数学・英語を1年分","1226","pm"],
+["e87","b","英語","ワーク P.87〜90＋丸付け","1226","pm"],
+["c42","b","公民","ワーク P.42〜45＋丸付け","1226","ev"],
+["kk1","c","国語","期末範囲の漢字P.140・148・古文","1226","ev"],
+["m94","a","数学","総まとめ ポイント学習5","1227","am"],
+["s95","a","理科","研究ノート P.95〜96","1227","am"],
+["oh1","c","過去問","大濠 数学・英語を1年分＋解き直し","1227","pm"],
+["e91","b","英語","ワーク P.91〜93＋丸付け","1227","pm"],
+["c46","b","公民","ワーク P.46〜49＋丸付け","1227","ev"],
+["t1","c","技術","発表の構成をメモする","1227","ev"],
+["p2","c","進路","海外からの出願方法と必要書類を確認","1228","am"],
+["m98","a","数学","総まとめ 22","1228","am"],
+["v1","a","共通","新年の誓い（プリント）","1228","am"],
+["k28","c","過去問","塾で間違えた問題を解き直す","1228","ev"],
+["c50","b","公民","ワーク P.50〜53＋丸付け","1228","ev"],
+["m102","a","数学","総まとめ 23","1229","am"],
+["v2","a","共通","卒業式のアイディアシート","1229","am"],
+["k29","c","過去問","塾で間違えた問題を解き直す","1229","ev"],
+["c93","b","公民","ワーク P.93〜94＋丸付け","1229","ev"],
+["e94","b","英語","ワーク P.94〜96＋丸付け","1229","ev"],
+["m106","a","数学","総まとめ 24","1230","am"],
+["e97","b","英語","ワーク P.97〜99＋丸付け","1230","ev"],
+["c54","b","公民","ワーク P.54〜55・60〜65＋丸付け","1230","ev"],
+["s19","b","理科","単元テスト No.19","1231","am"],
+["c78","b","公民","ワーク P.78〜85＋丸付け","1231","pm"],
+["m110","b","数学","問題ノート P.104〜115","0101","am"],
+["c86","b","公民","ワーク P.86〜89＋丸付け","0101","pm"],
+["s20","b","理科","単元テスト No.20","0102","am"],
+["m120","b","数学","問題ノート P.116〜128","0102","pm"],
+["m132","b","数学","問題ノート P.129〜139","0103","am"],
+["t2","c","技術","発表スライド・原稿を仕上げる","0103","pm"]
+];
+
+const TAGS={
+  "1223":[["juku","塾"]],
+  "1224":[["trip","旅行"]],
+  "1225":[["trip","旅行"]],
+  "1226":[["due","1/4準備"]],
+  "1227":[["due","1/4準備"]],
+  "1228":[["juku","塾"],["due","1/4準備"]],
+  "1229":[["juku","塾"],["due","1/4準備"]],
+  "1230":[["juku","塾"]],
+  "1231":[["show","特番"]],
+  "0101":[["show","特番"]],
+  "0102":[["show","特番"]],
+  "0103":[["show","特番"]],
+  "0104":[["due","登校日"]],
+  "0111":[["due","期末"]]
+};
+
+const SLEEP={
+  "1224":"移動日・早めの就寝を心がける",
+  "1225":"旅行中・無理のない睡眠を確保",
+  "1231":"特番は録画/見逃し優先・夜更かし注意",
+  "0103":"明日の登校に備えて22時就寝"
+};
+
+const EVENTS={
+  "1223":[["pm","juku","塾：過去問演習（14:00〜17:00）"]],
+  "1224":[["am","trip","台湾旅行・移動"],["pm","trip","観光・散策"]],
+  "1225":[["am","trip","台湾旅行・散策"],["ev","trip","お土産整理"]],
+  "1228":[["pm","juku","塾：過去問演習（14:00〜17:00）"]],
+  "1229":[["pm","juku","塾：過去問演習（14:00〜17:00）"]],
+  "1230":[["pm","juku","塾：過去問演習（14:00〜17:00）"]],
+  "0104":[["am","due","登校・提出物チェック"]],
+  "0111":[["am","due","期末テスト本番"]]
+};
+
+const SHOWS=[
+  {id:"m1",name:"M-1グランプリ特番/振り返り",ch:"ABC/テレ朝",tw:"18:00",jp:"19:00",end:1320,def:"catch",ok:false},
+  {id:"r1",name:"R-1 / お笑い正月SP",ch:"フジ系",tw:"20:00",jp:"21:00",end:1380,def:"catch",ok:false},
+  {id:"hit",name:"新春お笑いヒットパレード",ch:"フジ系",tw:"06:00",jp:"07:00",end:600,def:"skip",ok:false},
+  {id:"yoru",name:"年越し・深夜お笑い特番",ch:"各局",tw:"22:30",jp:"23:30",end:null,def:"skip",night:true,ok:false}
+];
+
+function getTimeline(k){
+  if(k==="1224"||k==="1225")return[["08:00","free","起床・朝食"],["09:30","trip","台湾旅行・移動/散策"],["13:00","free","昼食・休憩"],["14:30","trip","観光・写真メモ"],["19:00","free","夕食・入浴"],["22:30","free","就寝"]];
+  if(["1223","1228","1229","1230"].includes(k))return[["06:00","free","起床・朝食"],["07:00","study","午前の勉強（数学・暗記）"],["13:00","free","昼食"],["14:00","juku","塾（14:00〜17:00）"],["19:00","study","塾の解き直し・ワーク"],["22:00","free","筋トレ・ノート・就寝"]];
+  return[["06:00","free","起床・朝食"],["07:00","study","午前の勉強（50分+10分）"],["13:00","study","午後の勉強・過去問"],["19:00","study","夜の勉強・暗記"],["21:30","free","筋トレ・ノート・入浴"],["22:00","free","就寝"]];
+}
+
+const SYNC_URL="https://script.google.com/macros/s/AKfycbzGhu0O5vu76aPh_0f79ny41HJ-tEZafu7mqLUwnUO8so23MSrLQMoYd9OeNDLEKONQ/exec";
+let state={};
+try{state=JSON.parse(store.get("fuyu-state-v1")||"{}")||{}}catch(e){state={}}
+let dirtyIds=new Set();
+let pushTimer=null;
+let syncing=false;
+const val=id=>state[id]?state[id].v:undefined;
+const syncMsg=t=>{$("#sync").textContent=t};
+const save=()=>store.set("fuyu-state-v1",JSON.stringify(state));
+
+function put(id,v){
+  state[id]={v,t:Date.now()};
+  dirtyIds.add(id);
+  save();
+  refresh();
+  schedulePush();
+}
+
+function schedulePush(){
+  if(!SYNC_URL)return;
+  syncMsg("保留（タップで同期）");
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(pushNow,1200);
+}
+
+async function pushNow(){
+  if(!SYNC_URL||syncing||!dirtyIds.size)return;
+  syncing=true;
+  syncMsg("同期中...");
+  const batch=[...dirtyIds].map(id=>({id,v:state[id].v,t:state[id].t})).filter(x=>x.v!==undefined);
+  try{
+    const res=await fetch(SYNC_URL,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({entries:batch})
+    });
+    const json=await res.json();
+    if(json&&json.ok){
+      batch.forEach(x=>dirtyIds.delete(x.id));
+      syncMsg(dirtyIds.size?"保留（タップで同期）":"同期済み");
+    }else{
+      syncMsg("同期失敗（タップで再試行）");
+    }
+  }catch(e){
+    syncMsg("オフライン/保留");
+  }finally{
+    syncing=false;
+  }
+}
+
+async function pullNow(){
+  if(!SYNC_URL||syncing)return;
+  syncing=true;
+  syncMsg("同期中...");
+  try{
+    const res=await fetch(SYNC_URL+"?t="+Date.now(),{cache:"no-store"});
+    const json=await res.json();
+    if(json&&json.ok&&json.data){
+      let changed=false;
+      for(const [id,remote] of Object.entries(json.data)){
+        if(!remote)continue;
+        const rt=Number(remote.t)||0;
+        const local=state[id];
+        const lt=local?(Number(local.t)||0):0;
+        if(!local||rt>lt){
+          state[id]={v:remote.v,t:rt};
+          dirtyIds.delete(id);
+          changed=true;
+        }
+      }
+      if(changed){
+        save();
+        drawDetail();drawTasks();drawPlan();drawShows();
+        refresh();
+      }
+      if(dirtyIds.size){
+        syncing=false;
+        await pushNow();
+        return;
+      }
+      syncMsg("同期済み");
+    }else{
+      syncMsg("この端末に保存");
+    }
+  }catch(e){
+    syncMsg("オフライン/保留");
+  }finally{
+    syncing=false;
+  }
+}
+
+const CHECK='<span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
+const row=(id,label,side)=>`<button type="button" class="chk" data-id="${id}" aria-pressed="${!!val(id)}">${CHECK}<span class="txt">${label}</span><span class="side">${side||""}</span></button>`;
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const todayKey=()=>ALL.find(k=>iso(k)===today());
+const habits=k=>[[`d-${k}-kin`,"筋トレ：腹筋・背筋・腕立て・スクワット 各10回"],[`d-${k}-note`,"デイリーノート：日記と学習記録"]];
+let sel=todayKey()||(today()>iso("0113")?"0113":"1223");
+
+function drawDays(){
+  $("#days").innerHTML=MAIN.map(k=>`<button type="button" class="day${todayKey()===k?" today":""}" data-day="${k}" aria-pressed="${k===sel}"><b>${md(k)}</b><em>${wd(k)}</em><span class="tags">${(TAGS[k]||[]).map(([c,t])=>`<span class="tag ${c}">${t}</span>`).join("")}</span><span class="fill" data-fill="${k}"></span></button>`).join("");
+}
+function drawAfter(){
+  const sum={"0104":"登校・提出（新年の誓いなど）","0105":"問題ノート仕上げ・数学","0106":"公民追加・英語","0107":"公民追加・付属ノート","0108":"付属ノート・理科","0109":"国語・発表練習","0110":"提出物確認・早寝","0111":"期末テスト・提出","0112":"発表リハーサル","0113":"技術の発表"};
+  $("#after").innerHTML=AFTER.map(k=>`<button type="button" class="chk" style="grid-template-columns:3.6em minmax(0,1fr) auto" data-day="${k}"><span class="side" style="text-align:left">${md(k)}(${wd(k)})</span><span>${sum[k]}</span><span class="side" data-count="${k}"></span></button>`).join("");
+}
+function drawDetail(){
+  const k=sel, ev=EVENTS[k]||[], trip=k==="1224"||k==="1225";
+  let h=`<div class="dayhead"><h2>${md(k)}（${wd(k)}）の予定</h2>${(TAGS[k]||[]).map(([c,t])=>`<span class="tag ${c}">${t}</span>`).join("")}</div>`;
+  h+=`<p class="sleep">睡眠：${SLEEP[k]||"6:00起床・22:00就寝"}</p>`;
+  const tl=getTimeline(k);
+  h+=`<details open style="background:var(--surface);padding:0"><summary style="min-height:38px;font-size:.82rem;color:var(--accent)">タイムスケジュール（時間軸）</summary><div style="padding-bottom:8px">
+    <div class="tl-legend"><span><i style="background:var(--study)"></i>学習</span><span><i style="background:var(--juku)"></i>塾</span><span><i style="background:var(--show)"></i>特番</span><span><i style="background:var(--trip)"></i>旅行</span><span><i style="background:var(--free)"></i>生活・休憩</span></div>
+    <div class="tl-row">${tl.map(([tm,cls,lbl])=>`<div class="tl-item"><span class="tl-time">${tm}</span><span class="tl-dot ${cls}"></span><span>${lbl}</span></div>`).join("")}</div>
+  </div></details>`;
+  [["am","午前"],["pm","午後"],["ev","夜"]].forEach(([s,name])=>{
+    const es=ev.filter(e=>e[0]===s), ts=T.filter(t=>t[4]===k&&t[5]===s);
+    if(!es.length&&!ts.length)return;
+    h+=`<div class="slot"><h3>${name}</h3><div class="list">${es.map(e=>`<div class="event ${e[1]}">${e[2]}</div>`).join("")}${ts.map(t=>row(t[0],t[3],t[2])).join("")}</div></div>`;
+  });
+  if(trip)h+=`<div class="slot"><h3>できたら（達成率には入りません）</h3><div class="list">${row("o-"+k,"新幹線の中で暗記カードを10分","任意")}</div></div>`;
+  h+=`<div class="slot"><h3>筋トレ・ノート</h3><div class="list">${habits(k).map(([id,l])=>row(id,l)).join("")}</div></div>`;
+  $("#detail").innerHTML=h;
+}
+
+const GROUPS=[["a","1/4提出"],["b","1/11提出"],["c","継続・受験"]];
+const DONE={a:["理科 P.82〜91"],b:["社会 付属ノート P.4〜57 の記入","問題ノート 〜P.103","公民 P.36〜41・90〜92","英語 〜P.83"]};
+const ORDER=["数学","理科","英語","公民","社会","国語","過去問","期末","技術","進路","共通","確認"];
+let group=store.get("fuyu-group")||"a";
+function drawTasks(){
+  $("#seg").innerHTML=GROUPS.map(([g,n])=>`<button type="button" data-group="${g}" aria-pressed="${g===group}">${n}<br><span data-gpct="${g}"></span></button>`).join("");
+  const list=T.filter(t=>t[1]===group);
+  let h=ORDER.filter(s=>list.some(t=>t[2]===s)).map(s=>`<div class="panel"><h3>${s}</h3><div class="meter"><div class="bar"><i data-sbar="${s}"></i></div><span data-scount="${s}"></span></div><div class="list">${list.filter(t=>t[2]===s).map(t=>row(t[0],t[3],md(t[4]))).join("")}</div></div>`).join("");
+  if(group==="c"){
+    const k=todayKey()||"1223";
+    h+=`<div class="panel"><h3>毎日（${md(k)}の分）</h3><div class="list">${habits(k).map(([id,l])=>row(id,l)).join("")}</div><p class="note" style="margin-top:8px">1月のシャトルラン測定に向けて続けます。<span id="streak"></span></p></div>`;
+  }
+  h=`<div class="cards">${h}</div>`;
+  if(DONE[group])h+=`<div class="panel" style="margin-top:12px"><h3>もう終わっている分</h3><div class="done-chips">${DONE[group].map(x=>`<span>✓ ${x}</span>`).join("")}</div></div>`;
+  $("#groups").innerHTML=h;
+}
+
+const SUBJ_MAP={ja:["国語"],so:["社会","公民"],ma:["数学"],sc:["理科"],en:["英語"],ot:["過去問","期末","技術","進路","共通","確認"]};
+const SUBJS=[["ja","国語"],["so","社会"],["ma","数学"],["sc","理科"],["en","英語"],["ot","その他/受験"]];
+const UNITS_14={
+  ja:["漢字P.140（基）","漢字P.148（基）","3年文法：敬語・品詞","3年文法：助動詞・総復習","『おくのほそ道』本文・語句","『おくのほそ道』要旨・記述","『温かいスープ』主題・表現","現代文：説明文の要旨把握","現代文：論説文の対比・接続","古文：歴史的仮名遣い・文法","漢字・語句の総チェック","実力問題：記述・抜き出し","3年文法・読解の弱点直し","試験範囲の最終見直し"],
+  so:["公民：現代社会と私たちの生活","公民：日本国憲法と基本的人権","公民：国会・内閣・裁判所","公民：地方自治・住民参加","公民：市場経済と価格の働き","公民：金融・財政と景気","公民：労働問題と社会保障","公民：国際社会と平和・環境","地理/歴史：資料・グラフ読解","自主学習：未完了ページ整理","付属ノート：重要語句チェック","単元テストNo.8〜11 復習","追加範囲（年明け分）確認","総まとめ：用語・年表最終確認"],
+  ma:["5章：図形の性質・証明","5章：平行線と線分の比","6章：円周角の定理","6章：円と接線・方べき","7章：三平方の定理（平面）","7章：三平方の定理（空間）","教科書P.143〜175 基礎確認","教科書P.176〜210 応用確認","単元テスト12〜13 解き直し","単元テスト14〜15 解き直し","問題ノート：図形・証明の穴埋め","問題ノート：計算・文章題直し","計算ミス撲滅：時間計測演習","提出前：丸付け・直し最終確認"],
+  sc:["教科書P.244〜260 基礎確認","教科書P.261〜280 基礎確認","教科書P.281〜303 基礎確認","単元テストNo.19 復習","単元テストNo.20 復習","数値替え計算：イオン・電池","数値替え計算：仕事・エネルギー","数値替え計算：天体・運動","新研究ノート：P.80〜86 見直し","新研究ノート：P.87〜96 見直し","実験・観察の理由まとめ","グラフ・表の読み取り演習","苦手単元のピンポイント復習","試験範囲の最終チェック"],
+  en:["教科書〜P.91 新出単語・熟語","教科書〜P.91 本文音読・和訳","関係代名詞・分詞の構文","仮定法・後置修飾の復習","長文読解：段落ごとの要旨","リスニング：聞き取りパターン","英作文：基本文型の組み合わせ","3年まとめ：文法総合問題","3年まとめ：長文総合問題","ワークP.84〜91 間違え直し","ワークP.92〜99 間違え直し","音読＆シャドーイング15分","提出前：ワーク未記入チェック","試験範囲の最終見直し"]
+};
+const PCHECK='<span class="pbox"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
+function drawPlan(){
+  $("#plan-list").innerHTML=PLAN_DAYS.map((k,idx)=>{
+    const isJuku=["1228","1229","1230"].includes(k);
+    const badge=isJuku?'<span class="tag juku">塾</span>':k==="0104"?'<span class="tag due">登校初日</span>':"";
+    const dayTasks=T.filter(t=>t[4]===k);
+    return `<article class="pcard">
+      <div class="pcard-head"><h3>${md(k)}（${wd(k)}）</h3>${badge}</div>
+      <div class="pgrid">
+        ${SUBJS.map(([c,n])=>{
+          const items=dayTasks.filter(t=>SUBJ_MAP[c].includes(t[2]));
+          const unit=UNITS_14[c]&&UNITS_14[c][idx];
+          const unitId=`u14-${k}-${c}`;
+          const unitHtml=unit?`<button type="button" class="p-unit" data-id="${unitId}" aria-pressed="${!!val(unitId)}">${PCHECK}<span>1単元：${unit}</span></button>`:"";
+          const taskHtml=items.map(t=>`<button type="button" class="p-task" data-id="${t[0]}" aria-pressed="${!!val(t[0])}">${PCHECK}<span>${t[3]}</span></button>`).join("");
+          const body=(unitHtml+taskHtml)||'<span class="p-empty">—</span>';
+          return `<div class="pfield"><label>${n}</label>${body}</div>`;
+        }).join("")}
+      </div>
+      <div class="pfoot">
+        <div class="hrs-wrap">学習時間 <input type="number" step="0.5" min="0" max="18" data-p="${k}-hrs" value="${val(`p-${k}-hrs`)||""}" placeholder="0"> h</div>
+        <div class="grade-btns">
+          ${["A","B","C"].map(g=>`<button type="button" class="g-${g}" data-pg="${k}" data-val="${g}" aria-pressed="${val(`p-${k}-g`)===g}">${g}</button>`).join("")}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+const MODES=[["live","リアタイ"],["catch","見逃し"],["skip","見ない"]];
+const clock=m=>{m%=1440;return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+function advice(s,mode){
+  if(mode==="skip")return ["今回は見送り",false];
+  if(mode==="catch")return ["空き時間に見逃し配信で。先に配信があるか確認",false];
+  if(s.night)return ["リアタイはほぼ徹夜になります。見逃しがおすすめです",true];
+  if(s.id==="hit")return ["8:00に起きて途中から観れば睡眠を守れます",false];
+  if(s.end===null)return ["終了時刻が未確認。寝る時刻を先に決めて観ましょう",false];
+  if(s.end>1320){const bed=s.end+15;return [`寝るのは${clock(bed)}ごろ。起床は${clock(bed+480)}に（8時間）`,s.end>1440]}
+  return ["22時就寝に間に合います",false];
+}
+function drawShows(){
+  $("#shows").innerHTML=SHOWS.map(s=>`<article class="showcard"><div class="dayhead" style="margin:0"><h3>${s.name}</h3><span class="tag show">${s.ch}</span>${s.ok?"":'<span class="tag trip">要確認</span>'}</div>
+  <dl class="times" style="margin:0"><dt>台湾</dt><dd class="tw">${s.tw}</dd><dt>日本</dt><dd>${s.jp}</dd></dl>
+  <div class="mode" role="group" aria-label="${s.name}の見方">${MODES.map(([m,n])=>`<button type="button" data-show="${s.id}" data-mode="${m}">${n}</button>`).join("")}</div>
+  <p class="advice" data-advice="${s.id}"></p>
+  <textarea id="memo-${s.id}" data-memo="${s.id}" maxlength="500" placeholder="視聴メモ（出演者、感想など）"></textarea>
+  ${row("w-"+s.id,"観た")}</article>`).join("");
+}
+
+const stat=list=>{const d=list.filter(t=>val(t[0])).length;return [d,list.length,list.length?Math.round(d/list.length*100):0]};
+function refresh(){
+  $$(".chk[data-id], .p-task[data-id], .p-unit[data-id]").forEach(b=>b.setAttribute("aria-pressed",!!val(b.dataset.id)));
+  const [,,p]=stat(T);$("#totalbar").style.width=p+"%";$("#totalpct").textContent=p+"%";
+  $$("[data-gpct]").forEach(e=>{const [d,n]=stat(T.filter(t=>t[1]===e.dataset.gpct));e.textContent=d+"/"+n});
+  $$("[data-sbar]").forEach(e=>e.style.width=stat(T.filter(t=>t[1]===group&&t[2]===e.dataset.sbar))[2]+"%");
+  $$("[data-scount]").forEach(e=>{const [d,n]=stat(T.filter(t=>t[1]===group&&t[2]===e.dataset.scount));e.textContent=d+"/"+n});
+  const dayItems=k=>[...T.filter(t=>t[4]===k).map(t=>[t[0]]),...habits(k)];
+  $$("[data-fill]").forEach(e=>e.style.width=stat(dayItems(e.dataset.fill))[2]+"%");
+  $$("[data-count]").forEach(e=>{const [d,n]=stat(dayItems(e.dataset.count));e.textContent=d+"/"+n});
+  let th=0, cA=0, cB=0, cC=0;
+  PLAN_DAYS.forEach(k=>{
+    const h=parseFloat(val(`p-${k}-hrs`)||0); if(!isNaN(h)) th+=h;
+    const g=val(`p-${k}-g`); if(g==="A")cA++; if(g==="B")cB++; if(g==="C")cC++;
+    $$(`[data-pg="${k}"]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.val===g));
+  });
+  $("#p-total-hrs").textContent=th.toFixed(1).replace(/\.0$/,"")+"h";
+  $("#p-cnt-A").textContent=cA; $("#p-cnt-B").textContent=cB; $("#p-cnt-C").textContent=cC;
+  SHOWS.forEach(s=>{
+    const mode=val("x-"+s.id)||s.def;
+    $$(`[data-show="${s.id}"]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+    const a=$(`[data-advice="${s.id}"]`);if(a){const [t,bad]=advice(s,mode);a.textContent=t;a.classList.toggle("bad",bad)}
+    const m=$(`[data-memo="${s.id}"]`);if(m&&document.activeElement!==m)m.value=val("memo-"+s.id)||"";
+  });
+  const st=$("#streak");if(st){const n=ALL.filter(k=>val(`d-${k}-kin`)).length;st.textContent=`これまで${n}日できました。`}
+}
+function countdown(){
+  const now=Date.parse(today());
+  $$("[data-cd]").forEach(e=>{const n=Math.round((Date.parse(e.dataset.cd)-now)/864e5);e.textContent=n>0?n:n===0?"当":"済";e.nextElementSibling.textContent=n>0?"日":n===0?"日です":""});
+}
+
+const TABS=[
+  ["day","日程","M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"],
+  ["tasks","課題","M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"],
+  ["plan","計画表","M4 4h16v16H4zM4 10h16M10 10v10"],
+  ["owarai","お笑い","M3 7h18v11H3zM8 21h8M8 3l4 4 4-4"],
+  ["strategy","戦略","M5 21V4M5 4h13l-3 4.5L18 13H5"],
+  ["rules","ルール","M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"]
+];
+$("#tabs").innerHTML=TABS.map(([v,n,d])=>`<button type="button" data-tab="${v}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join("");
+let tab="";
+function show(v){
+  if(!TABS.some(t=>t[0]===v))v="day";if(v===tab)return;tab=v;
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  $$("[data-tab]").forEach(b=>b.dataset.tab===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.tab){show(d.tab);try{history.replaceState(null,"","#"+d.tab)}catch(x){}}
+  else if(d.id){put(d.id,!val(d.id));if(navigator.vibrate&&val(d.id))navigator.vibrate(12)}
+  else if(d.day){
+    sel=d.day;$$(".day").forEach(x=>x.setAttribute("aria-pressed",x.dataset.day===sel));drawDetail();refresh();
+  }
+  else if(d.group){group=d.group;store.set("fuyu-group",group);drawTasks();refresh()}
+  else if(d.mode){put("x-"+d.show,d.mode)}
+  else if(d.pg){put(`p-${d.pg}-g`,val(`p-${d.pg}-g`)===d.val?"":d.val)}
+  else if(b.id==="theme"){setTheme(document.documentElement.dataset.appTheme==="light"?"dark":"light")}
+  else if(b.id==="sync"){if(dirtyIds.size)pushNow();else pullNow();}
+});
+document.addEventListener("input",e=>{
+  const d=e.target.dataset;if(!d)return;
+  if(d.memo){put("memo-"+d.memo,e.target.value)}
+  if(d.p){put("p-"+d.p,e.target.value)}
+});
+function setTheme(t){document.documentElement.dataset.appTheme=t;$("#theme").textContent=t==="light"?"☾":"☀";store.set("fuyu-theme",t)}
+
+setTheme(store.get("fuyu-theme")==="light"?"light":"dark");
+drawDays();drawAfter();drawDetail();drawTasks();drawPlan();drawShows();countdown();refresh();
+show(location.hash.slice(1));
+syncMsg("この端末に保存");
+pullNow();
+})();
+</script>
+</body>
+</html>
